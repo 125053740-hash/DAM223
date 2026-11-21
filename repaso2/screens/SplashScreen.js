@@ -197,13 +197,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   botonAgregar: {
-    backgroundColor: '#1d4ed8',
+    backgroundColor: '#1d4ed8',   
     padding: 14,
     borderRadius: 8,
     alignItems: 'center',
     marginVertical: 10,
   },
-  textoBoton: {
+  textoBoton:  {
     color: '#FFF',
     fontSize: 16,
     fontWeight: 'bold',
