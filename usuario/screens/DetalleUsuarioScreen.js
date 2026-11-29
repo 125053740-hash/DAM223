@@ -8,6 +8,7 @@ const{id,nombre,edad} = useLocalSearchParams();
 const actualizarUsuario = () => {
   router.push({pathname:'/actualiza', params: { id: id, nombre: nombre, edad: edad }});
 }
+
     
  
    // Estado para mostrar u ocultar el modal
