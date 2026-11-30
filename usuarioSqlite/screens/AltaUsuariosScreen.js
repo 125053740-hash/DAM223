@@ -1,9 +1,32 @@
 import React, { useState } from 'react';
-import {View,SafeAreaView,Text,TextInput,Pressable,StyleSheet,} from 'react-native';
+import {
+  View,
+  SafeAreaView,
+  Text,
+  TextInput,
+  Pressable,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+import { router } from 'expo-router';
+import { insertarUsuario } from '../repositories/usuariosRepository';
 
-export default function App() {
+export default function AltaUsuariosScreen() {
+
   const [nombre, setNombre] = useState('');
   const [edad, setEdad] = useState('');
+
+  const guardarUsuario = async () => {
+    try {
+      await insertarUsuario(nombre, edad);
+      Alert.alert('Listo', 'Usuario guardado correctamente');
+      setNombre('');
+      setEdad('');
+      router.push('/consulta');
+    } catch (error) {
+      Alert.alert('Atención', error.message);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -29,7 +52,10 @@ export default function App() {
           onChangeText={setEdad}
         />
 
-        <Pressable style={styles.boton}>
+        <Pressable
+          style={styles.boton}
+          onPress={guardarUsuario}
+        >
           <Text style={styles.textoBoton}>
             Agregar Usuario
           </Text>
@@ -56,7 +82,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     padding: 25,
     borderRadius: 15,
-    elevation: 5, 
+    elevation: 5,
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 8,

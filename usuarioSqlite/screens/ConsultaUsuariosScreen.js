@@ -1,38 +1,58 @@
-import React from 'react';
-import {SafeAreaView,View,Text,FlatList,StyleSheet,Pressable} from 'react-native';
-import {router} from 'expo-router';
+import React, { useState, useCallback } from 'react';
+import {
+  SafeAreaView,
+  View,
+  Text,
+  FlatList,
+  StyleSheet,
+  Pressable,
+} from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { obtenerUsuarios } from '../repositories/usuariosRepository';
+
 export default function ConsultaUsuariosScreen() {
 
-  const usuarios = [
-    { id: '1', nombre: 'Isay Guerra', edad: 22 },
-    { id: '2', nombre: 'Ana López', edad: 19 },
-    { id: '3', nombre: 'Carlos Gonzalez', edad: 25 },
-    { id: '4', nombre: 'Bjork Guerra', edad: 21 },
-    { id: '5', nombre: 'Luisa Martínez', edad: 28 },
-  ];
+  const [usuarios, setUsuarios] = useState([]);
+
+  const cargarUsuarios = async () => {
+    const datos = await obtenerUsuarios();
+    setUsuarios(datos);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      cargarUsuarios();
+    }, [])
+  );
 
   const renderTarjeta = ({ item }) => (
+    <Pressable
+      onPress={() =>
+        router.push({
+          pathname: '/Detalle',
+          params: {
+            id: item.id,
+            nombre: item.nombre,
+            edad: item.edad,
+          },
+        })
+      }
+    >
+      <View style={styles.card}>
 
-    <Pressable onPress={() => router.push({pathname:'/Detalle', params: { id: item.id
-                                                                        , nombre: item.nombre,
-                                                                         edad: item.edad
-     }})}>
-    <View style={styles.card}>
+        <Text style={styles.nombre}>{item.nombre}</Text>
 
-      <Text style={styles.nombre}>{item.nombre}</Text>
+        <View style={styles.linea}></View>
 
-      <View style={styles.linea}></View>
+        <Text style={styles.info}>
+          Edad: {item.edad} años
+        </Text>
 
-      <Text style={styles.info}>
-        Edad: {item.edad} años
-      </Text>
-
-    </View>
+      </View>
     </Pressable>
   );
 
   return (
-
     <SafeAreaView style={styles.container}>
 
       <Text style={styles.titulo}>
@@ -41,7 +61,7 @@ export default function ConsultaUsuariosScreen() {
 
       <FlatList
         data={usuarios}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={renderTarjeta}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 20 }}
@@ -49,7 +69,6 @@ export default function ConsultaUsuariosScreen() {
 
     </SafeAreaView>
   );
-  
 }
 
 const styles = StyleSheet.create({
@@ -74,7 +93,6 @@ const styles = StyleSheet.create({
     padding: 18,
     marginBottom: 15,
     elevation: 4,
-
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 5,

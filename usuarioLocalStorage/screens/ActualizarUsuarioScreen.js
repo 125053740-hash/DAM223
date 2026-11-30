@@ -12,7 +12,7 @@ export default function ActualizarUsuarioScreen() {
   const [edad, setEdad] = useState(params.edad || '');  
 
   const guardarCambios = async () => {
-    // Valida y actualiza el usuario seleccionado
+  
     const error = validarUsuario(nombre, edad);
     if (error) {
       alert(error);

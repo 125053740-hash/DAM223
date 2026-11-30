@@ -1,19 +1,31 @@
-import {Stack} from "expo-router"
-export default function RootLayout(){
-    return(
-    <Stack>
-    <Stack.Screen
-    name="(tabs)"
-    Options={{headerShown:false}}/>
+import React, { useEffect } from 'react';
+import { Tabs } from 'expo-router';
+import { crearTablaUsuarios } from '../database/database';
 
-    <Stack.Screen
-    name="detalle"
-    Options={{title:"Detalle de usuario"}}/>
+export default function TabsLayout() {
 
-    <Stack.Screen
-    name="actualiza"
-    Options={{title:"Cambios del usuario"}}/>
+  useEffect(() => {
+    crearTablaUsuarios();
+  }, []);
 
-    </Stack>
-    );
+  return (
+    <Tabs>
+
+      <Tabs.Screen
+        name="index"
+        options={{ title: 'Inicio', href: null }}
+      />
+
+      <Tabs.Screen
+        name="alta"
+        options={{ title: 'Formulario' }}
+      />
+
+      <Tabs.Screen
+        name="consulta"
+        options={{ title: 'Listado' }}
+      />
+
+    </Tabs>
+  );
 }

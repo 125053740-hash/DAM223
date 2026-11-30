@@ -5,7 +5,7 @@ import { obtenerUsuarios } from '../services/usuariosService';
 export default function ConsultaUsuariosScreen() {
   const [usuarios, setUsuarios] = useState([]);
 
-  // Recarga la lista al regresar a esta pantalla
+  
   useFocusEffect(
     useCallback(() => {
       const cargarUsuarios = async () => {

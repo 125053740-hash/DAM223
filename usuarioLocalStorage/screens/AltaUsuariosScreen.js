@@ -8,7 +8,7 @@ export default function App() {
   const [edad, setEdad] = useState('');
 
   const agregarUsuario = async () => {
-    // Valida los datos antes de guardar
+    
     const error = validarUsuario(nombre, edad);
     if (error) {
       alert(error);

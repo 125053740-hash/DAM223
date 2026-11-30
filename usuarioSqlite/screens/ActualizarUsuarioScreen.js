@@ -1,23 +1,31 @@
- 
 import React, { useState } from 'react';
-import { SafeAreaView,View,Text, TextInput, Pressable, StyleSheet,} from 'react-native';
+import {
+  SafeAreaView,
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  StyleSheet,
+  Alert,
+} from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
-
+import { actualizarUsuarioBD } from '../repositories/usuariosRepository';
 
 export default function ActualizarUsuarioScreen() {
 
   const params = useLocalSearchParams();
   const [nombre, setNombre] = useState(params.nombre || '');
-  const [edad, setEdad] = useState(params.edad || '');  
+  const [edad, setEdad] = useState(params.edad ? params.edad.toString() : '');
 
-  const actualizarUsuario=()=>{
-
-  }
-          
-
-
-
-   
+  const actualizarUsuario = async () => {
+    try {
+      await actualizarUsuarioBD(params.id, nombre, edad);
+      Alert.alert('Actualizado', 'Usuario actualizado correctamente');
+      router.replace('/consulta');
+    } catch (error) {
+      Alert.alert('Atención', error.message);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>

@@ -11,13 +11,12 @@ const actualizarUsuario = () => {
 }
     
  
-   // Estado para mostrar u ocultar el modal
+   
   const [modalVisible, setModalVisible] = useState(false);
 
 
-  // Confirmar la eliminación
   const confirmarEliminacion = async () => {
-    // Elimina el usuario seleccionado del almacenamiento
+    
     await eliminarUsuario(id);
     setModalVisible(false);
     alert('Usuario eliminado correctamente.');
@@ -198,7 +197,7 @@ const styles = StyleSheet.create({
   },
 
 
-  // BOTONES DE LA TARJETA
+ 
 
   contenedorBotones: {
     marginTop: 25,

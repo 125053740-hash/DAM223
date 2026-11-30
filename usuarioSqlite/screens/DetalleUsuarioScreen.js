@@ -1,25 +1,42 @@
-
 import React, { useState } from 'react';
-import { SafeAreaView,View,Text,StyleSheet,Pressable,Modal,} from 'react-native';
-import { useLocalSearchParams,router} from 'expo-router';
+import {
+  SafeAreaView,
+  View,
+  Text,
+  StyleSheet,
+  Pressable,
+  Modal,
+  Alert,
+} from 'react-native';
+import { useLocalSearchParams, router } from 'expo-router';
+import { eliminarUsuarioBD } from '../repositories/usuariosRepository';
 
 export default function DetalleUsuarioScreen() {
-const{id,nombre,edad} = useLocalSearchParams();
-const actualizarUsuario = () => {
-  router.push({pathname:'/actualiza', params: { id: id, nombre: nombre, edad: edad }});
-}
-    
- 
-   // Estado para mostrar u ocultar el modal
-  const [modalVisible, setModalVisible] = useState(false);
 
+  const { id, nombre, edad } = useLocalSearchParams();
 
-  // Confirmar la eliminación
-  const confirmarEliminacion = () => {
-    console.log('Eliminar usuario:', id);
-    setModalVisible(false);
+  const actualizarUsuario = () => {
+    router.push({
+      pathname: '/actualiza',
+      params: { id: id, nombre: nombre, edad: edad },
+    });
   };
 
+  
+  const [modalVisible, setModalVisible] = useState(false);
+
+ 
+  const confirmarEliminacion = async () => {
+    try {
+      await eliminarUsuarioBD(id);
+      setModalVisible(false);
+      Alert.alert('Eliminado', 'Usuario eliminado correctamente');
+      router.replace('/consulta');
+    } catch (error) {
+      setModalVisible(false);
+      Alert.alert('Error', error.message);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -27,7 +44,6 @@ const actualizarUsuario = () => {
       <Text style={styles.titulo}>
         Detalles del Usuario
       </Text>
-
 
       {/* TARJETA */}
       <View style={styles.card}>
@@ -40,9 +56,7 @@ const actualizarUsuario = () => {
           {nombre}
         </Text>
 
-
         <View style={styles.linea} />
-
 
         <Text style={styles.label}>
           Edad
@@ -51,7 +65,6 @@ const actualizarUsuario = () => {
         <Text style={styles.valor}>
           {edad} años
         </Text>
-
 
         <View style={styles.linea} />
 
@@ -68,7 +81,6 @@ const actualizarUsuario = () => {
             </Text>
           </Pressable>
 
-
           {/* BOTÓN ELIMINAR */}
           <Pressable
             style={styles.botonEliminar}
@@ -82,7 +94,6 @@ const actualizarUsuario = () => {
         </View>
 
       </View>
-
 
       {/* MODAL DE CONFIRMACIÓN */}
       <Modal
@@ -106,7 +117,6 @@ const actualizarUsuario = () => {
               ¿Estás seguro de que deseas eliminar al usuario {nombre}?
             </Text>
 
-
             {/* BOTONES DEL MODAL */}
             <View style={styles.modalBotones}>
 
@@ -119,7 +129,6 @@ const actualizarUsuario = () => {
                   Cancelar
                 </Text>
               </Pressable>
-
 
               {/* CONFIRMAR ELIMINACIÓN */}
               <Pressable
@@ -143,7 +152,6 @@ const actualizarUsuario = () => {
   );
 }
 
-
 const styles = StyleSheet.create({
 
   container: {
@@ -165,7 +173,6 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     padding: 25,
     elevation: 5,
-
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 5,
@@ -193,9 +200,7 @@ const styles = StyleSheet.create({
     marginVertical: 18,
   },
 
-
   // BOTONES DE LA TARJETA
-
   contenedorBotones: {
     marginTop: 25,
     alignItems: 'center',
@@ -230,9 +235,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 
-
   // ESTILOS DEL MODAL
-
   modalFondo: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
@@ -291,4 +294,4 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 
-});
+}); 
